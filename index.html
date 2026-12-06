@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101313">
+  <meta name="description" content="个人项目手记。记录做过的项目、沿途的思考，以及关于星轨、地形与波动的视觉实验。">
+  <meta name="color-scheme" content="dark light">
+  <title>个人手记 · 让好奇心，有迹可循</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="star" viewBox="0 0 40 40"><path d="M20 2 24 16 38 20 24 24 20 38 16 24 2 20 16 16Z"/><circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" stroke-width=".7"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14A8.7 8.7 0 0 1 10 3.5 8.8 8.8 0 1 0 20.5 14Z"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol>
+  </svg>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="主导航">
+      <a class="brand" href="#home" aria-label="个人手记首页"><svg class="brand-star"><use href="#star"/></svg><span>个人手记<small>A personal atlas</small></span></a>
+      <div class="nav-right"><div class="nav-links" id="navigation"><a href="#home" class="active" aria-current="location">首页</a><a href="#projects">作品与实验</a><a href="#about">关于</a><a href="#contact">交流</a></div><span class="nav-divider" aria-hidden="true"></span><button class="icon-button theme-toggle" type="button" aria-label="切换到浅色主题" title="切换到浅色主题"><svg class="icon sun"><use href="#sun"/></svg><svg class="icon moon"><use href="#moon"/></svg></button><button class="menu-toggle icon-button" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button></div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+      <div class="hero-grid wrap">
+        <div class="hero-copy"><p class="intro-label"><span class="small-line"></span>思考 · 构建 · 记录</p><h1 id="hero-heading">让好奇心，<br>有迹可循<span class="gold-period">。</span></h1><p class="hero-english" lang="en">A small atlas of ideas.</p><p class="hero-description">把想法写进代码，把探索留在这里。<br>记录做过的项目，也收藏那些尚未命名的灵感。</p><div class="hero-actions"><a class="button button-gold" href="#projects">探索作品<svg class="button-icon"><use href="#plus"/></svg></a><a class="quiet-link" href="#about">关于这本手记<span class="link-line"></span></a></div></div>
+        <figure class="observatory"><div class="orbit-stage"><canvas id="hero-canvas" role="img" aria-label="金色立体星轨：粒子球体被多层轨道环绕，移动指针可改变观察视角"></canvas><span class="orbit-label orbit-label-top">An atlas, still unfolding.</span><span class="orbit-label orbit-label-bottom">每一个想法，都有自己的轨道</span></div><figcaption><span class="interaction-hint"><span class="tiny-cross">✧</span> 移动指针，拨动星轨</span><button class="motion-toggle" type="button" aria-pressed="false"><svg class="icon"><use href="#pause"/></svg><span>暂停动效</span></button></figcaption></figure>
+      </div>
+      <div class="hero-bottom wrap"><a href="#projects" class="scroll-cue"><span class="scroll-track"></span>向下探索</a><span class="hero-bottom-note">独立思考，持续生长。</span><span class="local-clock">此刻 <time id="clock">--:--</time></span></div>
+    </section>
+    <section class="section projects wrap" id="projects" aria-labelledby="projects-heading">
+      <div class="section-top"><div><p class="section-kicker">想法的另一种形状</p><h2 id="projects-heading">作品与实验<span class="heading-star">✧</span></h2></div><p class="section-description">从一个微小的念头出发，<br>在代码与美感之间，寻找更多可能。</p></div>
+      <div class="project-toolbar"><div class="filters" role="group" aria-label="作品分类"><button class="filter active" type="button" data-filter="all" aria-pressed="true">全部<span>06</span></button><button class="filter" type="button" data-filter="experiments" aria-pressed="false">视觉实验<span>03</span></button><button class="filter" type="button" data-filter="archive" aria-pressed="false">项目档案<span>03</span></button></div><span class="toolbar-note" id="filter-status" role="status">点击封面，进入实验</span></div>
+      <div class="project-grid" id="experiments">
+        <article class="project-card featured"><button type="button" class="project-open" data-experiment="orbit" aria-label="体验星轨交互实验"><div class="project-cover orbit-cover"><canvas data-preview="orbit" aria-hidden="true"></canvas><span class="cover-label">Celestial mechanics</span><span class="open-icon"><svg class="icon"><use href="#plus"/></svg></span></div><div class="project-info"><div class="project-meta"><span>交互实验</span><span>Canvas / Generative</span></div><h3>星轨<span lang="en">Orbital study</span></h3><p>让秩序与偶然，在同一个宇宙相遇。</p></div></button></article>
+        <article class="project-card"><button type="button" class="project-open" data-experiment="terrain" aria-label="体验山川等高线实验"><div class="project-cover terrain-cover"><canvas data-preview="terrain" aria-hidden="true"></canvas><span class="cover-label">Imaginary landscapes</span><span class="open-icon"><svg class="icon"><use href="#plus"/></svg></span></div><div class="project-info"><div class="project-meta"><span>生成艺术</span><span>Canvas / Contour</span></div><h3>山川<span lang="en">Contour study</span></h3><p>用一条条曲线，描摹想象中的地形。</p></div></button></article>
+        <article class="project-card"><button type="button" class="project-open" data-experiment="wave" aria-label="体验回响波场实验"><div class="project-cover wave-cover"><canvas data-preview="wave" aria-hidden="true"></canvas><span class="cover-label">Rhythm in motion</span><span class="open-icon"><svg class="icon"><use href="#plus"/></svg></span></div><div class="project-info"><div class="project-meta"><span>动态探索</span><span>Canvas / Waves</span></div><h3>回响<span lang="en">Wave study</span></h3><p>看见起伏，也看见变化之中的节奏。</p></div></button></article>
+      </div>
+      <div class="archive" id="archive"><details><summary><span><svg class="icon"><use href="#plus"/></svg>项目档案</span><span class="archive-summary">3 项整理中<span class="chevron"></span></span></summary><div class="archive-list"><div><span>其他项目一</span><span>待公开</span></div><div><span>其他项目二</span><span>待公开</span></div><div><span>其他项目三</span><span>待公开</span></div><p>项目内容正在整理，完成后会在这里更新。</p></div></details></div>
+      <noscript><p>启用 JavaScript 后，可以体验视觉实验、切换主题和筛选作品。</p></noscript>
+    </section>
+    <section class="about-section" id="about" aria-labelledby="about-heading"><div class="wrap about-grid"><div class="about-title"><p class="section-kicker">关于这本手记</p><h2 id="about-heading">不止于完成，<br>也关乎发现。</h2><svg class="about-star" aria-hidden="true"><use href="#star"/></svg></div><div class="about-content"><p class="about-lead">这里是一个个人项目与思考的存放地。<br>有认真构建的作品，也有随兴而起的实验。</p><p class="about-body">我喜欢把抽象的想法变成可以触摸、可以交互的东西。比起只展示结果，更想留下探索的过程：为什么开始，如何选择，以及那些意料之外的发现。</p><div class="principles"><div><span class="principle-symbol">⌘</span><h3>在构建中理解</h3><p>从想法到实现，让问题有具体的答案。</p></div><div><span class="principle-symbol">✳</span><h3>为好奇留白</h3><p>允许尝试、绕路，和没有标准答案的探索。</p></div></div></div></div></section>
+    <section class="contact-section wrap" id="contact" aria-labelledby="contact-heading"><div><p class="section-kicker">思考的延长线</p><h2 id="contact-heading">每一次相遇，<br>都是新的可能。</h2><p>关于作品、技术，或一个有趣的想法。<br>欢迎在讨论区留下你的问题与想法。</p><div class="contact-actions"><a class="button button-gold" href="https://github.com/xiao3421/xiao3421.github.io/discussions">参与讨论 ↗</a><p class="discussion-note">使用 GitHub 账号参与交流，无需公开邮箱。</p></div></div><div class="contact-art" aria-hidden="true"><div class="contact-ring"></div><svg><use href="#star"/></svg><span>Stay curious.</span></div></section>
+  </main>
+  <footer class="site-footer wrap"><a class="footer-brand" href="#home"><svg aria-hidden="true"><use href="#star"/></svg>个人手记</a><span>记录探索，保持热爱。<span class="copyright">© <span id="year">2026</span></span></span><a class="back-top" href="#home">回到顶部<span aria-hidden="true">↑</span></a></footer>
+  <dialog class="experiment-dialog" aria-labelledby="experiment-title"><div class="dialog-top"><div><p class="section-kicker">视觉实验室</p><h2 id="experiment-title">星轨</h2></div><button class="icon-button close-dialog" type="button" aria-label="关闭实验"><svg class="icon"><use href="#plus"/></svg></button></div><p class="dialog-description" id="experiment-description"></p><div class="experiment-stage"><canvas id="experiment-canvas" role="img" aria-label="可调节参数的视觉实验"></canvas></div><div class="experiment-controls"><label for="intensity">形态变化<input id="intensity" type="range" min="20" max="100" value="60"><output for="intensity" id="intensity-value">60</output></label><div class="control-buttons"><button class="small-button" id="experiment-pause" type="button" aria-pressed="false">暂停</button><button class="small-button" id="experiment-reset" type="button">重置</button><button class="small-button save-button" id="experiment-save" type="button">保存图像</button></div></div><p class="experiment-status" id="experiment-status" role="status">调整参数，探索不同的形态。</p></dialog>
+</body>
+</html>
