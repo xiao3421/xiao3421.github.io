@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e19"><meta name="color-scheme" content="dark light">
+  <title>图像处理的第一条流水线：从像素到结构 · xiaoxiao · AI 实践手记</title><meta name="description" content="先检查输入，再做灰度、滤波与边缘提取。用一个清晰的小流程，理解图像预处理中的关键选择。">
+  <link rel="canonical" href="https://xiao3421.github.io/posts/image-processing-pipeline.html"><meta property="og:type" content="website"><meta property="og:title" content="图像处理的第一条流水线：从像素到结构 · xiaoxiao · AI 实践手记"><meta property="og:description" content="先检查输入，再做灰度、滤波与边缘提取。用一个清晰的小流程，理解图像预处理中的关键选择。"><meta property="og:url" content="https://xiao3421.github.io/posts/image-processing-pipeline.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="图像处理的第一条流水线：从像素到结构 · xiaoxiao · AI 实践手记" href="https://xiao3421.github.io/rss.xml">
+  <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"图像处理的第一条流水线：从像素到结构","description":"先检查输入，再做灰度、滤波与边缘提取。用一个清晰的小流程，理解图像预处理中的关键选择。","datePublished":"2026-12-12T08:30:00+08:00","author":{"@type":"Person","name":"xiaoxiao"},"mainEntityOfPage":"https://xiao3421.github.io/posts/image-processing-pipeline.html"}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 32 32"><path d="m16 2 12 7v14l-12 7L4 23V9Z"/><path d="m4 9 12 7 12-7M16 16v14M10 5.5l12 7v7"/></symbol>
+  <symbol id="i-rss" viewBox="0 0 24 24"><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/><circle cx="5" cy="19" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4 1-4-2-6-2m12 4v-3.5c0-1-.3-1.7-.8-2.2 2.7-.3 5.5-1.3 5.5-6A4.6 4.6 0 0 0 18.4 6 4.3 4.3 0 0 0 18.3 3S17.2 2.7 15 4a12 12 0 0 0-6 0C6.8 2.7 5.7 3 5.7 3A4.3 4.3 0 0 0 5.6 6a4.6 4.6 0 0 0-1.3 3.3c0 4.7 2.8 5.7 5.5 6-.5.5-.8 1.2-.8 2.2V21"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m7 0h5"/></symbol>
+</svg>
+<header class="site-header"><nav class="wrap nav" aria-label="主导航"><a class="brand" href="../index.html"><svg><use href="#i-logo"/></svg><span>xiaoxiao<span class="brand-divider">/</span><small>AI notes</small></span></a><div class="nav-links" id="navigation"><a class="" href="../index.html">首页</a><a class="active" href="../articles.html">文章</a><a href="../index.html#lab">实验室</a><a href="../index.html#about">关于我</a></div><div class="nav-actions"><a class="icon-link github-link" href="https://github.com/xiao3421/xiao3421.github.io" aria-label="GitHub 仓库"><svg><use href="#i-github"/></svg></a><a class="icon-link rss-link" href="../subscribe.html" aria-label="RSS 订阅"><svg><use href="#i-rss"/></svg></a><button class="icon-link theme-toggle" aria-label="切换到浅色主题"><svg><use href="#i-sun"/></svg></button><button class="menu-toggle" aria-label="打开导航" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button></div></nav></header>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<main id="main" class="article-page wrap"><a class="back-link" href="../articles.html">返回文章列表</a><header class="article-header"><div class="article-category">计算机视觉<span>方法笔记</span></div><h1>图像处理的第一条流水线：从像素到结构</h1><p class="article-summary">先检查输入，再做灰度、滤波与边缘提取。用一个清晰的小流程，理解图像预处理中的关键选择。</p><div class="article-byline"><span class="author-avatar">x</span><span>xiaoxiao</span><time datetime="2026-12-12T08:30:00+08:00">2026.12.12</time><span>3 分钟阅读</span></div></header><div class="article-layout"><article><img class="article-cover" src="../assets/vision.svg" alt="" width="720" height="420"><div class="article-prose"><p>图像处理很容易变成“把几个函数串起来”。但当输入尺寸、颜色通道或数值范围发生变化时，同一段代码可能产生完全不同的结果。一个可解释的流水线，应当先让每一步的输入和输出都清楚可见。</p>
+<h2 id="section-1">先看输入，不急着加算法</h2>
+<p>读取一张图片后，先记录尺寸、通道数、数据类型和像素范围。需要判断的不只是“图片有没有读出来”，还包括它是否满足下一步处理的假设。</p>
+<ul>
+<li>输入是否来自固定相机，还是任意上传的照片？</li>
+<li>是否存在透明通道、方向信息或不一致的尺寸？</li>
+<li>处理过程使用整数像素，还是归一化后的浮点数？</li>
+</ul>
+<p>如果后续还要送入视觉模型，预处理应与模型要求一致。随意改变归一化方式或颜色顺序，会让错误隐藏在看似正常的图像中。</p>
+<h2 id="section-2">灰度是信息选择</h2>
+<p>灰度转换保留亮度变化，减少颜色信息。它适合帮助观察形状和轮廓，但并不是所有视觉任务都应该先转灰度。例如区分颜色本身就是任务目标时，丢掉颜色会直接损失有效信息。</p>
+<p>本站的图像实验提供了灰度、Sobel 边缘与锐化三种方式。它们处理的是浏览器中的像素，不会调用 AI 模型，也不会把你选择的图片发送到服务器。</p>
+<h2 id="section-3">用梯度观察边缘</h2>
+<p>Sobel 算子分别估计水平和垂直方向的灰度变化。变化强的位置会更亮，因此边缘图能帮助观察轮廓，也可能把噪声一并强调出来。<a href="https://docs.opencv.org/4.x/d5/d0f/tutorial_py_gradients.html">OpenCV 图像梯度文档</a>说明了这些算子的用法。</p>
+<p>下面的 Python 示例读取灰度图，用浮点数保留正负梯度，再把梯度幅值归一化成便于显示的图像：</p>
+<pre><code class="language-python">import cv2
+import numpy as np
+
+image = cv2.imread("input.jpg", cv2.IMREAD_GRAYSCALE)
+if image is None:
+    raise FileNotFoundError("未找到 input.jpg 或图像无法读取")
+
+gx = cv2.Sobel(image, cv2.CV_32F, 1, 0, ksize=3)
+gy = cv2.Sobel(image, cv2.CV_32F, 0, 1, ksize=3)
+magnitude = cv2.magnitude(gx, gy)
+edges = cv2.normalize(
+    magnitude, None, 0, 255, cv2.NORM_MINMAX
+).astype(np.uint8)
+
+if not cv2.imwrite("edges.png", edges):
+    raise OSError("边缘图像写入失败")
+</code></pre>
+<p>这段示例需要安装 OpenCV 与 NumPy，并准备自己的 <code>input.jpg</code>。它用于演示方法，不是特定数据集上的效果结论。网页实验与 OpenCV 的边界处理、显示缩放可能不同，不应期待逐像素一致。</p>
+<h2 id="section-4">用对照图判断处理是否有用</h2>
+<p>不要仅因为边缘图“更有科技感”就认为它更适合任务。把原图与处理结果并排观察，并提出具体问题：目标轮廓是否保留？细小结构是否被抹去？纹理噪声是否被放大？</p>
+<p>建议至少选择三类样本：光照正常的清晰图、弱光或有噪声的图、包含细小目标的图。一个只在最好样本上有效的处理步骤，通常不足以成为稳定的流水线。</p>
+<h2 id="section-5">接到模型之前，再做一次检查</h2>
+<p>训练与推理的预处理应保持一致。把尺寸调整、通道处理、数值范围与插值方式写成一份可复用的配置，比在多个脚本中复制相似代码更容易检查。</p>
+<p>数据增强与固定预处理也要分开：训练时随机改变图像是为了丰富样本，验证时则需要可比较的输入。先建立简单、清楚的基线，再验证新增处理是否真的带来改善。</p>
+<h2 id="section-6">参考资料</h2>
+<ul>
+<li><a href="https://docs.opencv.org/4.x/d5/d0f/tutorial_py_gradients.html">OpenCV：图像梯度</a></li>
+<li><a href="../index.html#lab">本站图像处理实验</a></li>
+</ul>
+</div><div class="article-end"><div class="post-tags"><span>图像处理</span><span>OpenCV</span><span>Sobel</span></div><p>有不同的思路，或者遇到了新的问题？</p><a class="button secondary" href="https://github.com/xiao3421/xiao3421.github.io/discussions">到讨论区交流</a></div></article><aside class="article-aside" aria-label="文章目录"><div class="toc"><p>本文目录</p><nav><a href="#section-1" class="toc-depth-2">先看输入，不急着加算法</a><a href="#section-2" class="toc-depth-2">灰度是信息选择</a><a href="#section-3" class="toc-depth-2">用梯度观察边缘</a><a href="#section-4" class="toc-depth-2">用对照图判断处理是否有用</a><a href="#section-5" class="toc-depth-2">接到模型之前，再做一次检查</a><a href="#section-6" class="toc-depth-2">参考资料</a></nav><a class="toc-rss" href="../subscribe.html"><svg><use href="#i-rss"/></svg>订阅后续更新</a></div></aside></div><section class="related-section"><p class="eyebrow">Continue exploring</p><h2>继续探索</h2><div class="related-grid"><a class="related-link" href="./local-model-deployment.html"><span>应用与部署</span><strong>本地模型部署：从能对话，到可调用的服务</strong></a><a class="related-link" href="./reproducible-training.html"><span>模型训练</span><strong>训练之前，先让一次实验可以被复现</strong></a></div></section></main>
+
+<footer class="site-footer wrap"><div><a class="brand footer-brand" href="../index.html"><svg><use href="#i-logo"/></svg><span>xiaoxiao<small> / AI notes</small></span></a><p>在好奇与实践之间，持续迭代。</p></div><div class="footer-right"><div><a href="https://welkinflare.cn/">Welkin Flare</a><a href="https://github.com/xiao3421/xiao3421.github.io">GitHub</a><a href="../subscribe.html">RSS 订阅</a></div><p>© 2026 xiaoxiao <span>Built with curiosity.</span></p></div></footer>
+</body></html>

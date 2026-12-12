@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e19"><meta name="color-scheme" content="dark light">
+  <title>训练之前，先让一次实验可以被复现 · xiaoxiao · AI 实践手记</title><meta name="description" content="从数据划分、配置记录到验证指标，搭建一个最小但可靠的训练实验记录习惯。">
+  <link rel="canonical" href="https://xiao3421.github.io/posts/reproducible-training.html"><meta property="og:type" content="website"><meta property="og:title" content="训练之前，先让一次实验可以被复现 · xiaoxiao · AI 实践手记"><meta property="og:description" content="从数据划分、配置记录到验证指标，搭建一个最小但可靠的训练实验记录习惯。"><meta property="og:url" content="https://xiao3421.github.io/posts/reproducible-training.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="训练之前，先让一次实验可以被复现 · xiaoxiao · AI 实践手记" href="https://xiao3421.github.io/rss.xml">
+  <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"训练之前，先让一次实验可以被复现","description":"从数据划分、配置记录到验证指标，搭建一个最小但可靠的训练实验记录习惯。","datePublished":"2026-12-12T08:00:00+08:00","author":{"@type":"Person","name":"xiaoxiao"},"mainEntityOfPage":"https://xiao3421.github.io/posts/reproducible-training.html"}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 32 32"><path d="m16 2 12 7v14l-12 7L4 23V9Z"/><path d="m4 9 12 7 12-7M16 16v14M10 5.5l12 7v7"/></symbol>
+  <symbol id="i-rss" viewBox="0 0 24 24"><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/><circle cx="5" cy="19" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4 1-4-2-6-2m12 4v-3.5c0-1-.3-1.7-.8-2.2 2.7-.3 5.5-1.3 5.5-6A4.6 4.6 0 0 0 18.4 6 4.3 4.3 0 0 0 18.3 3S17.2 2.7 15 4a12 12 0 0 0-6 0C6.8 2.7 5.7 3 5.7 3A4.3 4.3 0 0 0 5.6 6a4.6 4.6 0 0 0-1.3 3.3c0 4.7 2.8 5.7 5.5 6-.5.5-.8 1.2-.8 2.2V21"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m7 0h5"/></symbol>
+</svg>
+<header class="site-header"><nav class="wrap nav" aria-label="主导航"><a class="brand" href="../index.html"><svg><use href="#i-logo"/></svg><span>xiaoxiao<span class="brand-divider">/</span><small>AI notes</small></span></a><div class="nav-links" id="navigation"><a class="" href="../index.html">首页</a><a class="active" href="../articles.html">文章</a><a href="../index.html#lab">实验室</a><a href="../index.html#about">关于我</a></div><div class="nav-actions"><a class="icon-link github-link" href="https://github.com/xiao3421/xiao3421.github.io" aria-label="GitHub 仓库"><svg><use href="#i-github"/></svg></a><a class="icon-link rss-link" href="../subscribe.html" aria-label="RSS 订阅"><svg><use href="#i-rss"/></svg></a><button class="icon-link theme-toggle" aria-label="切换到浅色主题"><svg><use href="#i-sun"/></svg></button><button class="menu-toggle" aria-label="打开导航" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button></div></nav></header>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<main id="main" class="article-page wrap"><a class="back-link" href="../articles.html">返回文章列表</a><header class="article-header"><div class="article-category">模型训练<span>方法笔记</span></div><h1>训练之前，先让一次实验可以被复现</h1><p class="article-summary">从数据划分、配置记录到验证指标，搭建一个最小但可靠的训练实验记录习惯。</p><div class="article-byline"><span class="author-avatar">x</span><span>xiaoxiao</span><time datetime="2026-12-12T08:00:00+08:00">2026.12.12</time><span>3 分钟阅读</span></div></header><div class="article-layout"><article><img class="article-cover" src="../assets/training.svg" alt="" width="720" height="420"><div class="article-prose"><p>训练结束后，最容易留下的是一份权重文件和一张损失曲线。但如果无法确认这次实验用了哪份数据、哪组参数、哪版代码，就很难知道下一次结果为什么变了。</p>
+<p>这篇笔记关注实验组织方法，没有附带任何准确率、训练时长或项目成绩。目标是让每次训练都能被理解、被比较，并在需要时重新运行。</p>
+<h2 id="section-1">给实验一个可以追溯的身份</h2>
+<p>一个实验目录可以从下面的结构开始：</p>
+<pre><code class="language-text">experiments/
+  baseline-001/
+    config.yaml
+    environment.txt
+    data-manifest.json
+    metrics.jsonl
+    notes.md
+    checkpoints/
+</code></pre>
+<p><code>config.yaml</code> 保存实际运行参数；<code>environment.txt</code> 记录依赖和设备信息；<code>data-manifest.json</code> 描述数据版本与划分；<code>notes.md</code> 写下这次实验要验证的问题。权重文件只是其中一部分。</p>
+<h2 id="section-2">在训练前固定数据划分</h2>
+<p>先明确训练集、验证集与测试集的职责。训练集用于学习，验证集用于调整方案，测试集用于最终评估。反复根据测试集结果修改方案，会让它逐渐失去独立评估的意义。</p>
+<p>图像任务还需要留意关联样本：同一对象的连续帧、同一原图裁剪出来的区域，或高度相似的重复图片，不应随意分散到不同集合中。否则，模型可能只是在利用相似性，而不是学到可迁移的规律。</p>
+<p>记录划分依据与样本标识。仅写一个比例，不足以重建完全相同的划分。</p>
+<h2 id="section-3">随机种子只是起点</h2>
+<p>设置随机种子有助于控制随机过程，但不等于跨设备、跨版本的结果完全一致。PyTorch 的<a href="https://docs.pytorch.org/docs/stable/notes/randomness.html">可复现性说明</a>明确提醒了这一限制。</p>
+<p>对实验记录而言，可以把下面这些信息与种子一起保存：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>建议记录</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>代码</td>
+<td>Git 提交版本、未提交的改动</td>
+</tr>
+<tr>
+<td>环境</td>
+<td>Python、框架、驱动及关键依赖版本</td>
+</tr>
+<tr>
+<td>数据</td>
+<td>来源、版本、划分方式、预处理</td>
+</tr>
+<tr>
+<td>训练</td>
+<td>种子、优化器、学习率、批大小、训练轮数</td>
+</tr>
+<tr>
+<td>评估</td>
+<td>指标定义、阈值、评估脚本与权重选择方式</td>
+</tr>
+</tbody></table>
+<p>如果需要更严格的确定性，应进一步检查具体算子和框架设置，并接受可能带来的性能变化。</p>
+<h2 id="section-4">一次只验证一个明确假设</h2>
+<p>与其同时换模型、改学习率、加增强，不如先建立一个简单基线，再围绕问题调整。比如：“保留其他条件不变，新的增强方式是否改善弱光样本表现？”</p>
+<p>结果表不仅记录总体指标，也可以保留关键样本的表现。平均值上升并不意味着每一类输入都变得更好。对失败样本进行分类，往往比继续堆参数更有帮助。</p>
+<h2 id="section-5">结束训练后，留下结论与下一步</h2>
+<p>每次实验结束后，用几句话回答：</p>
+<ol>
+<li>这次改动想验证什么？</li>
+<li>哪些条件与基线相同，哪些不同？</li>
+<li>结果支持了什么，仍然不能说明什么？</li>
+<li>下一次只准备改变哪一个变量？</li>
+</ol>
+<p>当这些信息都能被找回，实验才真正成为积累。下一步可以再引入自动化记录工具；工具负责收集，问题意识仍然需要自己保留。</p>
+<h2 id="section-6">参考资料</h2>
+<ul>
+<li><a href="https://docs.pytorch.org/docs/stable/notes/randomness.html">PyTorch：可复现性</a></li>
+</ul>
+</div><div class="article-end"><div class="post-tags"><span>模型训练</span><span>实验记录</span><span>可复现</span></div><p>有不同的思路，或者遇到了新的问题？</p><a class="button secondary" href="https://github.com/xiao3421/xiao3421.github.io/discussions">到讨论区交流</a></div></article><aside class="article-aside" aria-label="文章目录"><div class="toc"><p>本文目录</p><nav><a href="#section-1" class="toc-depth-2">给实验一个可以追溯的身份</a><a href="#section-2" class="toc-depth-2">在训练前固定数据划分</a><a href="#section-3" class="toc-depth-2">随机种子只是起点</a><a href="#section-4" class="toc-depth-2">一次只验证一个明确假设</a><a href="#section-5" class="toc-depth-2">结束训练后，留下结论与下一步</a><a href="#section-6" class="toc-depth-2">参考资料</a></nav><a class="toc-rss" href="../subscribe.html"><svg><use href="#i-rss"/></svg>订阅后续更新</a></div></aside></div><section class="related-section"><p class="eyebrow">Continue exploring</p><h2>继续探索</h2><div class="related-grid"><a class="related-link" href="./local-model-deployment.html"><span>应用与部署</span><strong>本地模型部署：从能对话，到可调用的服务</strong></a><a class="related-link" href="./image-processing-pipeline.html"><span>计算机视觉</span><strong>图像处理的第一条流水线：从像素到结构</strong></a></div></section></main>
+
+<footer class="site-footer wrap"><div><a class="brand footer-brand" href="../index.html"><svg><use href="#i-logo"/></svg><span>xiaoxiao<small> / AI notes</small></span></a><p>在好奇与实践之间，持续迭代。</p></div><div class="footer-right"><div><a href="https://welkinflare.cn/">Welkin Flare</a><a href="https://github.com/xiao3421/xiao3421.github.io">GitHub</a><a href="../subscribe.html">RSS 订阅</a></div><p>© 2026 xiaoxiao <span>Built with curiosity.</span></p></div></footer>
+</body></html>
