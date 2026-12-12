@@ -41,6 +41,8 @@ outputs.set('rss.xml', makeRss(posts, config));
 outputs.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'articles.html', 'subscribe.html', ...posts.map(post => `posts/${post.slug}.html`)].map(url => `<url><loc>${escape(`${base}/${url}`)}</loc></url>`).join('')}</urlset>`);
 outputs.set('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
 outputs.set('.nojekyll', '');
+// Pages custom domain: CNAME pins the domain for Actions deployments.
+outputs.set('CNAME', `${new URL(base).host}\n`);
 // Only remove generated article pages recorded by the previous build.
 let previous = [];
 try { previous = JSON.parse(await fs.readFile(path.join(root, '.generated.json'), 'utf8')); } catch (error) { if (error.code !== 'ENOENT') throw error; }

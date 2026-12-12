@@ -76,3 +76,14 @@ test('deployment contains complete static links and excludes authoring sources',
   }
   for(const filename of ['index.html','rss.xml','articles.html']) assert.equal(await fs.readFile(path.join(root,filename),'utf8'),await fs.readFile(path.join(dist,filename),'utf8'));
 });
+test('deployment pins the configured custom domain and canonical URLs', async () => {
+  const config = JSON.parse(await fs.readFile(path.join(root,'site.config.json'),'utf8'));
+  const host = new URL(config.url).host;
+  assert.equal(host, 'xiaoxiao3421.xyz');
+  assert.equal((await fs.readFile(path.join(root,'dist/CNAME'),'utf8')).trim(), host);
+  for (const filename of ['index.html','articles.html','subscribe.html','404.html','rss.xml','sitemap.xml','robots.txt']) {
+    const text = await fs.readFile(path.join(root,'dist',filename),'utf8');
+    assert.ok(text.includes(host), `${filename} does not reference ${host}`);
+    assert.doesNotMatch(text, /https:\/\/xiao3421\.github\.io/, `${filename} still references the old GitHub Pages domain`);
+  }
+});

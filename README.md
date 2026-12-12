@@ -1,6 +1,6 @@
 # xiaoxiao · AI 实践手记
 
-面向前沿 AI 应用与部署、图像处理和模型训练的个人技术站。深蓝科技风，包含首页、文章列表、分类与搜索、独立文章页、图像处理实验、深浅主题和 RSS。站点不依赖第三方字体、统计脚本或远程图片。
+面向前沿 AI 应用与部署、图像处理和模型训练的个人技术站，站点地址为 <https://xiaoxiao3421.xyz/>。深蓝科技风，包含首页、文章列表、分类与搜索、独立文章页、图像处理实验、深浅主题和 RSS。站点不依赖第三方字体、统计脚本或远程图片。
 
 首批 3 篇是方法笔记，不是个人实测成果。文章中的技术资料链接指向 Ollama、OpenCV 和 PyTorch 官方文档。图像实验运行在访问者的浏览器里，上传图片不会发送到服务器。
 
@@ -14,7 +14,7 @@
 4. 确认包括 **`.github` 文件夹**，然后提交到 `main`。不要上传本项目根目录的 `node_modules`、`.backup` 或 `dist`。如果使用压缩包，必须先在本地解压；GitHub 不会自动解压 ZIP。
 5. **自动发布只需配置一次：**进入仓库 **Settings → Pages → Build and deployment → Source**，选择 **GitHub Actions**。如果仍是 `Deploy from a branch`，根目录的成品页面可以显示，但以后只改 Markdown 不会触发 Pages 的文章构建部署。
 6. 打开仓库 **Actions**，查看 **Build articles and deploy Pages**。若首次提交后配置 Pages 尚未就绪，可在该工作流页点击 **Run workflow**，选 `main` 再运行。等待 build 与 deploy 成功。
-7. 验证：<https://xiao3421.github.io/>、<https://xiao3421.github.io/articles.html>、<https://xiao3421.github.io/rss.xml>。首次更新若看到旧版，可强制刷新浏览器。
+7. 验证：<https://xiaoxiao3421.xyz/>、<https://xiaoxiao3421.xyz/articles.html>、<https://xiaoxiao3421.xyz/rss.xml>。首次更新若看到旧版，可强制刷新浏览器；DNS 与 HTTPS 证书生效可能需要几分钟到几小时。
 
 本次工作只改本地文件，没有上传或更改 GitHub 设置。自动构建配置已准备好，是否在线生效取决于上述上传和 Pages 设置。
 
@@ -81,12 +81,21 @@ npm run package
 
 这会先重新构建并执行检查，再刷新 `github-upload` 文件夹。上传其中的内容覆盖 GitHub 即可。如果你也在 GitHub 网页改过源文件，重新全量上传前先把那些修改同步回本地，避免被本地旧稿覆盖。
 
+## 自定义域名
+
+站点已在 `xiaoxiao3421.xyz` 上发布。域名只在两处出现：`site.config.json` 的 `url`，以及构建自动生成的 `CNAME`。改域名时只改配置，再重新构建，别手动改生成的 HTML、`rss.xml` 或 `sitemap.xml`。
+
+- DNS：根域名 `xiaoxiao3421.xyz` 配置指向 GitHub Pages 的 A 记录（`185.199.108.153`、`185.199.109.153`、`185.199.110.153`、`185.199.111.153`），`www` 用 CNAME 指向 `xiao3421.github.io`。
+- Pages 设置：仓库 **Settings → Pages → Custom domain** 填 `xiaoxiao3421.xyz`，保存后勾选 **Enforce HTTPS**；证书签发完成前该选项可能不可选。
+- `CNAME` 文件由 `scripts/build.mjs` 依据 `url` 生成，随 `dist` 一起发布。用 GitHub Actions 发布时保留这个文件，可以避免自定义域名被恢复成默认的 `*.github.io` 地址。
+- 旧的 `xiao3421.github.io` 地址仍能访问同一份内容；对外分享、RSS 和主站聚合请统一使用新域名，避免同一篇文章出现两个地址。
+
 ## 接入 Welkin Flare 主站
 
 站点公开后，RSS 地址为：
 
 ```text
-https://xiao3421.github.io/rss.xml
+https://xiaoxiao3421.xyz/rss.xml
 ```
 
 RSS 2.0 包含每篇文章的标题、永久链接、发布时间、摘要与分类，适用于主站成员文章聚合。这次没有修改 Welkin Flare 的成员配置；需要把上方 RSS 地址交给维护者，加入你的成员订阅源。之后个人站发布文章，主站下次同步就可以读取。
@@ -121,7 +130,7 @@ RSS 提供摘要与原文链接，不重复输出全文。每个页面都带 RSS
 - `npm run preview`：预览最近一次构建的 `dist`，不会自动重新构建。
 - `npm run build`：更新根目录成品和 `dist`。
 - `npm run package`：检查通过后更新上传目录。
-- 修改站点域名时，更新 `site.config.json` 的 `url`（当前按域名根目录部署），再重新构建。
+- 修改站点域名时，更新 `site.config.json` 的 `url`（当前按域名根目录部署），再重新构建；`CNAME`、canonical、Open Graph、RSS 与站点地图会一起更新。
 - “参与讨论”指向当前仓库的 Discussions；仓库需要已开启 Discussions。此站未嵌入 giscus，也没有需要公开的邮箱。
 - 浅色主题、分类搜索、动效控制、图片上传在浏览器内运行。设置了减少动态效果的设备默认暂停首页动画。
 - 自动化测试检查内容处理和发布产物，不代表文章中的模型部署、训练或 Python 示例已经在你的硬件上执行。
