@@ -1,0 +1,8 @@
+node_modules/
+.backup/
+.publish/
+dist/
+github-upload/
+github-upload.zip
+.DS_Store
+*.log

@@ -1,0 +1,13 @@
+[
+  "index.html",
+  "articles.html",
+  "posts/local-model-deployment.html",
+  "posts/image-processing-pipeline.html",
+  "posts/reproducible-training.html",
+  "subscribe.html",
+  "404.html",
+  "rss.xml",
+  "sitemap.xml",
+  "robots.txt",
+  ".nojekyll"
+]

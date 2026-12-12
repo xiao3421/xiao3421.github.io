@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://xiao3421.github.io/sitemap.xml
