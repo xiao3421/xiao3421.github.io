@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="title desc">
+  <title id="title">订阅前，先确认三个地区</title>
+  <desc id="desc">按顺序查看本人所在地、Google Play 国家和银行卡发行地。每个地区都有独立的核对依据。</desc>
+  <rect width="640" height="400" rx="20" fill="#11263a"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+    <text x="30" y="51" fill="#f5f9ff" font-size="28" font-weight="bold">订阅前，先确认三个地区</text>
+    <path d="M59 105V317" fill="none" stroke="#65d4c4" stroke-width="3"/>
+    <g fill="#1b3b4c" stroke="#65d4c4" stroke-width="2">
+      <circle cx="59" cy="111" r="23"/><circle cx="59" cy="214" r="23"/><circle cx="59" cy="317" r="23"/>
+    </g>
+    <g fill="#ddfff8" text-anchor="middle" font-size="20">
+      <text x="59" y="118">1</text><text x="59" y="221">2</text><text x="59" y="324">3</text>
+    </g>
+    <g fill="#f5f9ff" font-size="24" font-weight="bold">
+      <text x="105" y="108">当前实际所在地</text><text x="105" y="211">Google Play 国家或地区</text><text x="105" y="314">银行卡发行地</text>
+    </g>
+    <g fill="#c0d5e1" font-size="20">
+      <text x="105" y="143">在 OpenAI 支持名单中查找。</text>
+      <text x="105" y="246">在商店的「账号和设备偏好设置」中查看。</text>
+      <text x="105" y="349">向发卡行确认，并核对当地付款要求。</text>
+    </g>
+  </g>
+</svg>
