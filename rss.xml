@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
-<title>xiaoxiao · AI 实践手记</title><link>https://xiao3421.github.io/</link><description>关注前沿 AI 应用与部署，分享图像处理、模型训练与工程实践的方法笔记。</description><language>zh-CN</language>
-<atom:link href="https://xiao3421.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+<title>xiaoxiao · AI 实践手记</title><link>https://xiaoxiao3421.xyz/</link><description>关注前沿 AI 应用与部署，分享图像处理、模型训练与工程实践的方法笔记。</description><language>zh-CN</language>
+<atom:link href="https://xiaoxiao3421.xyz/rss.xml" rel="self" type="application/rss+xml"/>
 <lastBuildDate>Sat, 12 Dec 2026 01:00:00 GMT</lastBuildDate>
-<item><title>本地模型部署：从能对话，到可调用的服务</title><link>https://xiao3421.github.io/posts/local-model-deployment.html</link><guid isPermaLink="true">https://xiao3421.github.io/posts/local-model-deployment.html</guid><pubDate>Sat, 12 Dec 2026 01:00:00 GMT</pubDate><description>把部署拆成模型、运行环境、接口与验证四个环节，建立一个可排查、可复用的本地推理起点。</description><category>应用与部署</category></item>
-<item><title>图像处理的第一条流水线：从像素到结构</title><link>https://xiao3421.github.io/posts/image-processing-pipeline.html</link><guid isPermaLink="true">https://xiao3421.github.io/posts/image-processing-pipeline.html</guid><pubDate>Sat, 12 Dec 2026 00:30:00 GMT</pubDate><description>先检查输入，再做灰度、滤波与边缘提取。用一个清晰的小流程，理解图像预处理中的关键选择。</description><category>计算机视觉</category></item>
-<item><title>训练之前，先让一次实验可以被复现</title><link>https://xiao3421.github.io/posts/reproducible-training.html</link><guid isPermaLink="true">https://xiao3421.github.io/posts/reproducible-training.html</guid><pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate><description>从数据划分、配置记录到验证指标，搭建一个最小但可靠的训练实验记录习惯。</description><category>模型训练</category></item>
+<item><title>本地模型部署：从能对话，到可调用的服务</title><link>https://xiaoxiao3421.xyz/posts/local-model-deployment.html</link><guid isPermaLink="true">https://xiaoxiao3421.xyz/posts/local-model-deployment.html</guid><pubDate>Sat, 12 Dec 2026 01:00:00 GMT</pubDate><description>把部署拆成模型、运行环境、接口与验证四个环节，建立一个可排查、可复用的本地推理起点。</description><category>应用与部署</category></item>
+<item><title>图像处理的第一条流水线：从像素到结构</title><link>https://xiaoxiao3421.xyz/posts/image-processing-pipeline.html</link><guid isPermaLink="true">https://xiaoxiao3421.xyz/posts/image-processing-pipeline.html</guid><pubDate>Sat, 12 Dec 2026 00:30:00 GMT</pubDate><description>先检查输入，再做灰度、滤波与边缘提取。用一个清晰的小流程，理解图像预处理中的关键选择。</description><category>计算机视觉</category></item>
+<item><title>训练之前，先让一次实验可以被复现</title><link>https://xiaoxiao3421.xyz/posts/reproducible-training.html</link><guid isPermaLink="true">https://xiaoxiao3421.xyz/posts/reproducible-training.html</guid><pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate><description>从数据划分、配置记录到验证指标，搭建一个最小但可靠的训练实验记录习惯。</description><category>模型训练</category></item>
 </channel></rss>
